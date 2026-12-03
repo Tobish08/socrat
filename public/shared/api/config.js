@@ -1,7 +1,7 @@
 (() => {
   const isNativeApp = window.Capacitor?.isNativePlatform?.() === true;
   const apiOrigin = isNativeApp
-    ? "https://app.tobish.com"
+    ? "https://digital-socrates.onrender.com"
     : window.location.origin;
 
   window.socratesApiUrl = (path) => new URL(path, apiOrigin).toString();
