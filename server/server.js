@@ -14,7 +14,7 @@ const RELEASE_FILES = {
   android: {
     name: "digital-socrates.apk",
     type: "application/vnd.android.package-archive",
-      "https://digital-socrates.onrender.com",
+      
   },
   windows: {
     name: "digital-socrates.exe",
@@ -26,7 +26,7 @@ const RELEASE_FILES = {
   },
 };
 const API_ORIGINS = new Set([
-  "https://app.tobish.com",
+  "https://digital-socrates.onrender.com", "https://app.tobish.com",
   "http://localhost",
   "https://localhost",
   "capacitor://localhost",
