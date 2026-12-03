@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#17211e" />
+    <meta
+      name="description"
+      content="Философская беседа, которая помогает увидеть глубже."
+    />
+    <title>Сократ — разговор, который имеет значение</title>
+    <link rel="manifest" href="/app/manifest.webmanifest" />
+    <link
+      rel="icon"
+      href="/shared/assets/icons/icon.svg"
+      type="image/svg+xml"
+    />
+    <link rel="stylesheet" href="/pages/chat/ui/styles.css" />
+  </head>
+  <body>
+    <div id="app-loading" class="app-loading" role="status" aria-live="polite">
+      <div class="loading-content">
+        <div class="loading-mark" aria-hidden="true"><span>Σ</span></div>
+        <p class="loading-brand">ЦИФРОВОЙ СОКРАТ</p>
+        <h1>Найди себя<br /><em>в своих вопросах.</em></h1>
+        <p class="loading-copy">
+          Не спеши искать готовый ответ. Иногда путь к себе начинается с одного
+          честного вопроса.
+        </p>
+        <div class="loading-indicator" aria-hidden="true"><span></span></div>
+        <p class="loading-credit">Made by <strong>Tobish</strong></p>
+      </div>
+    </div>
+    <div class="app-shell">
+      <button
+        id="drawer-backdrop"
+        class="drawer-backdrop"
+        type="button"
+        aria-label="Закрыть меню"
+        hidden
+      ></button>
+
+      <aside id="sidebar" class="sidebar" aria-label="Навигация">
+        <a class="brand" href="/" aria-label="Сократ — главная">
+          <span class="brand-mark" aria-hidden="true">Σ</span>
+          <span class="brand-copy">
+            <strong>сократ</strong>
+            <small>пространство мысли</small>
+          </span>
+        </a>
+
+        <button id="new-chat" class="new-chat-button" type="button">
+          <span class="new-chat-icon" aria-hidden="true">+</span>
+          <span>Новая беседа</span>
+          <kbd>⌘ K</kbd>
+        </button>
+        <button
+          id="temporary-chat"
+          class="new-chat-button temporary-chat-button"
+          type="button"
+          aria-pressed="false"
+        >
+          <span class="new-chat-icon" aria-hidden="true">◌</span>
+          <span id="temporary-chat-label">Новый временный чат</span>
+        </button>
+
+        <div class="section-label">ВАШИ БЕСЕДЫ</div>
+        <nav
+          id="conversation-list"
+          class="conversation-list"
+          aria-label="История бесед"
+        ></nav>
+
+        <div class="sidebar-bottom">
+          <button id="install-app" class="install-button" type="button" hidden>
+            <span class="install-icon" aria-hidden="true">↓</span>
+            Установить приложение
+          </button>
+          <button id="open-settings" class="sidebar-settings" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" />
+              <path
+                d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3H3.7a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"
+              />
+            </svg>
+            <span>Настройки</span>
+          </button>
+          <div class="profile-card">
+            <span id="user-avatar" class="avatar" aria-hidden="true">П</span>
+            <span class="profile-copy">
+              <strong id="profile-name">Путник</strong>
+              <small id="profile-language">Русский</small>
+            </span>
+            <button
+              id="btn-logout"
+              class="icon-button logout-button"
+              type="button"
+              aria-label="Выйти"
+              title="Выйти"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M10 17l5-5-5-5M15 12H3m9-8h5a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-5"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <button
+            id="menu-toggle"
+            class="icon-button menu-button"
+            type="button"
+            aria-label="Открыть меню"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+          <div class="mobile-brand">
+            <span class="brand-mark" aria-hidden="true">Σ</span>
+            <strong>сократ</strong>
+          </div>
+          <div class="topbar-spacer"></div>
+          <span class="connection-label"><i></i> место для размышлений</span>
+          <button
+            id="btn-lang"
+            class="language-button"
+            type="button"
+            aria-label="Изменить язык"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18m0-18a14 14 0 0 0 0 18" />
+            </svg>
+            <span id="language-label">Русский</span>
+          </button>
+        </header>
+
+        <section id="screen-login" class="screen login-screen" hidden>
+          <div class="login-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <span>Σ</span>
+          </div>
+          <p class="eyebrow">Сократ</p>
+          <h1>Не ищи ответ.<br /><em>Ищи себя в ответах сократа.</em></h1>
+          <p class="login-description">
+            Начни разговор, который поможет взглянуть на привычное по-новому.
+          </p>
+          <button id="google-login" class="primary-button" type="button">
+            <span class="google-g" aria-hidden="true">G</span>
+            Войти с Google <span aria-hidden="true">→</span>
+          </button>
+          <button id="guest-login" class="secondary-button" type="button">
+            Продолжить без аккаунта
+          </button>
+          <p id="login-error" class="error-text" role="alert" hidden></p>
+          <p class="privacy-note">
+            С Google беседы синхронизируются между устройствами. Гостевой режим
+            хранит их только здесь.
+          </p>
+        </section>
+
+        <section id="screen-setup" class="screen setup-screen" hidden>
+          <div class="setup-card">
+            <div class="setup-symbol" aria-hidden="true">✳</div>
+            <p class="eyebrow">ПЕРЕД ПЕРВОЙ БЕСЕДОЙ</p>
+            <h1>Как к тебе обращаться?</h1>
+            <p class="setup-intro">
+              Выбери имя и язык — Сократ подстроит разговор под тебя.
+            </p>
+            <div class="setup-fields">
+              <label for="nick">Твоё имя</label>
+              <input
+                id="nick"
+                type="text"
+                maxlength="30"
+                autocomplete="nickname"
+                placeholder="Например, Алекс"
+              />
+              <label for="lang-search">Язык беседы</label>
+              <input
+                id="lang-search"
+                type="search"
+                placeholder="Найди язык…"
+                autocomplete="off"
+              />
+              <div
+                id="lang-list"
+                class="lang-list"
+                role="listbox"
+                aria-label="Языки"
+              ></div>
+              <p id="lang-picked" class="picked" aria-live="polite"></p>
+              <button
+                id="setup-go"
+                class="primary-button setup-submit"
+                type="button"
+                disabled
+              >
+                Начать путь <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="screen-chat" class="screen chat-screen" hidden>
+          <div id="chat-scroll" class="chat-scroll">
+            <div
+              id="chat"
+              class="chat-stream"
+              aria-live="polite"
+              aria-relevant="additions text"
+            ></div>
+          </div>
+          <div class="composer-wrap">
+            <form id="form" class="composer">
+              <textarea
+                id="input"
+                rows="1"
+                placeholder="Спроси о том, что важно…"
+                maxlength="1000"
+                autocomplete="off"
+                aria-label="Сообщение для Сократа"
+              ></textarea>
+              <button
+                id="send"
+                class="send-button"
+                type="submit"
+                aria-label="Отправить сообщение"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 19V5m-7 7 7-7 7 7" />
+                </svg>
+              </button>
+            </form>
+            <div class="composer-hint">
+              Enter — отправить <span>·</span> Shift + Enter — новая строка
+            </div>
+          </div>
+          <footer class="app-footer">
+            Ответы Сократа созданы ИИ и могут быть неточными. Проверяйте важную
+            информацию.
+          </footer>
+        </section>
+
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <div id="settings-modal" class="settings-modal" hidden>
+      <button
+        id="settings-backdrop"
+        class="settings-backdrop"
+        type="button"
+        aria-label="Закрыть настройки"
+      ></button>
+      <section
+        class="settings-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-title"
+      >
+        <header class="settings-heading">
+          <div>
+            <p class="eyebrow">ВАШЕ ПРОСТРАНСТВО</p>
+            <h2 id="settings-title">Настройки</h2>
+          </div>
+          <button
+            id="close-settings"
+            class="icon-button settings-close"
+            type="button"
+            aria-label="Закрыть настройки"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </header>
+        <div class="settings-content">
+          <section class="settings-section">
+            <h3>Внешний вид</h3>
+            <p>Выбери тему приложения.</p>
+            <div
+              class="theme-options"
+              role="group"
+              aria-label="Тема оформления"
+            >
+              <button
+                id="theme-system"
+                class="theme-option"
+                type="button"
+                data-theme-choice="system"
+              >
+                <span
+                  class="theme-preview theme-preview-system"
+                  aria-hidden="true"
+                  >◐</span
+                >
+                <span>Как на устройстве</span>
+              </button>
+              <button
+                id="theme-light"
+                class="theme-option"
+                type="button"
+                data-theme-choice="light"
+              >
+                <span
+                  class="theme-preview theme-preview-light"
+                  aria-hidden="true"
+                  >☼</span
+                >
+                <span>Светлая</span>
+              </button>
+              <button
+                id="theme-dark"
+                class="theme-option"
+                type="button"
+                data-theme-choice="dark"
+              >
+                <span
+                  class="theme-preview theme-preview-dark"
+                  aria-hidden="true"
+                  >☾</span
+                >
+                <span>Тёмная</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="settings-section">
+            <h3>Аккаунт Google</h3>
+            <p id="settings-auth-status">Проверяем статус входа…</p>
+            <button
+              id="settings-google-login"
+              class="settings-action"
+              type="button"
+            >
+              Войти с Google
+            </button>
+          </section>
+
+          <section class="settings-section">
+            <h3>Синхронизация Supabase</h3>
+            <p id="settings-cloud-status">Проверяем настройки облака…</p>
+            <details class="settings-help">
+              <summary>Как подключить Supabase и Google</summary>
+              <ol>
+                <li>
+                  В Supabase создай проект и выполни SQL из файла
+                  <code>database/supabase-schema.sql</code>.
+                </li>
+                <li>
+                  В `.env` укажи Project URL и anon/publishable key. Не добавляй
+                  service_role key.
+                </li>
+                <li>
+                  В Supabase открой Authentication → Providers → Google и добавь
+                  OAuth Client ID и Client Secret.
+                </li>
+                <li>
+                  В Google Cloud укажи callback URL Supabase как Authorized
+                  redirect URI.
+                </li>
+                <li>
+                  В Supabase URL Configuration добавь адрес сайта и
+                  `http://localhost:3000` в Redirect URLs.
+                </li>
+              </ol>
+              <p>
+                После изменения `.env` перезапусти сервер. OAuth-секрет Google
+                вводится только в панели Supabase.
+              </p>
+            </details>
+          </section>
+          <p class="settings-note">
+            Гостевые беседы хранятся на устройстве. После входа в Google профиль
+            и беседы синхронизируются через Supabase.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <script src="/shared/api/config.js"></script>
+    <script type="module" src="/app/entry.js"></script>
+  </body>
+</html>

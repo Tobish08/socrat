@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#17211e" />
+    <meta
+      name="description"
+      content="Загрузки приложения Цифровой Сократ для ваших устройств."
+    />
+    <title>Скачать — Цифровой Сократ</title>
+    <link
+      rel="icon"
+      href="/shared/assets/icons/icon.svg"
+      type="image/svg+xml"
+    />
+    <link rel="stylesheet" href="/pages/chat/ui/styles.css" />
+    <link rel="stylesheet" href="/pages/downloads/ui/styles.css" />
+    <script src="/shared/api/config.js"></script>
+    <script src="/pages/downloads/index.js" defer></script>
+  </head>
+  <body>
+    <main class="downloads-page">
+      <a class="downloads-brand" href="/">
+        <img
+          src="/shared/assets/icons/icon.svg"
+          alt=""
+          width="42"
+          height="42"
+        />
+        <span>Цифровой Сократ</span>
+      </a>
+      <section class="downloads-content" aria-labelledby="downloads-title">
+        <p class="eyebrow">ВАШЕ ПРОСТРАНСТВО МЫСЛИ</p>
+        <h1 id="downloads-title">Скачать Сократа</h1>
+        <p class="downloads-intro">
+          Выберите приложение для своего устройства. Для бесед и синхронизации
+          требуется подключение к интернету.
+        </p>
+        <div id="release-list" class="release-list" aria-live="polite"></div>
+        <p id="release-status" class="release-status" role="status">
+          Проверяем доступные сборки…
+        </p>
+        <a class="back-to-app" href="/">Вернуться к Сократу</a>
+      </section>
+      <footer class="downloads-footer">
+        Сборки публикуются только после проверки подписи и безопасности.
+      </footer>
+    </main>
+  </body>
+</html>

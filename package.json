@@ -1,0 +1,62 @@
+{
+  "name": "digital-socrates",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Digital Socrates web, Android, and desktop app",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js",
+    "test": "node --test",
+    "build:web": "node scripts/build-web.cjs",
+    "android:sync": "npm run build:web && cap sync android",
+    "android:open": "cap open android",
+    "build:deb": "node scripts/prepare-desktop.cjs && electron-builder --linux deb",
+    "build:exe": "node scripts/prepare-desktop.cjs && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.tobish.digital-socrates",
+    "productName": "Цифровой Сократ",
+    "asar": true,
+    "files": [
+      "desktop/main.cjs",
+      "desktop/app-url.json",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release-artifacts"
+    },
+    "linux": {
+      "target": [
+        "deb"
+      ],
+      "category": "Utility",
+      "icon": "public/shared/assets/icons/icon-512.png",
+      "artifactName": "digital-socrates.${ext}"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "public/shared/assets/icons/icon.ico",
+      "artifactName": "digital-socrates.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.0.0",
+    "undici": "^6.29.1"
+  }
+}

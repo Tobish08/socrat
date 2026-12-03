@@ -1,0 +1,12 @@
+.env
+data/
+node_modules/
+release-artifacts/
+dist/
+desktop/app-url.json
+android/*.keystore
+android/*.jks
+/www/
+android/.gradle/
+android/build/
+android/app/build/
