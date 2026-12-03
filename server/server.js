@@ -14,6 +14,7 @@ const RELEASE_FILES = {
   android: {
     name: "digital-socrates.apk",
     type: "application/vnd.android.package-archive",
+      "https://digital-socrates.onrender.com",
   },
   windows: {
     name: "digital-socrates.exe",
